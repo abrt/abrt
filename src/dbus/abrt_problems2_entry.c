@@ -154,10 +154,10 @@ int abrt_p2_entry_delete(AbrtP2Entry *entry, uid_t caller_uid, GError **error)
     ret = dd_delete(dd);
     if (ret != 0)
     {
+        /* dd_delete() already closed and freed dd */
         g_set_error(error, G_DBUS_ERROR, G_DBUS_ERROR_FAILED,
                     "Failed to remove problem data. Check system logs.");
 
-        dd_close(dd);
         return ret;
     }
 
