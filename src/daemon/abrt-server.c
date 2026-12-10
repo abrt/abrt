@@ -189,8 +189,8 @@ static int delete_path(const char *dump_dir_name)
     {
         if (dd_delete(dd) != 0)
         {
+            /* dd_delete() already closed and freed dd */
             error_msg("Failed to delete problem directory '%s'", dump_dir_name);
-            dd_close(dd);
             return 400;
         }
     }

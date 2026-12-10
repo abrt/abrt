@@ -771,8 +771,8 @@ static void handle_method_call(GDBusConnection *connection,
                 }
                 else if (dd_delete(dd) != 0)
                 {
+                    /* dd_delete() already closed and freed dd */
                     error_msg("Failed to delete problem directory '%s'", dir_name);
-                    dd_close(dd);
                 }
             }
         }
