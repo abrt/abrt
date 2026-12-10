@@ -56,7 +56,7 @@
 
 Summary: Automatic bug detection and reporting tool
 Name: abrt
-Version: 2.17.9
+Version: 2.17.10
 Release: 1
 License: GPL-2.0-or-later
 URL: https://abrt.readthedocs.org/
@@ -994,6 +994,18 @@ killall abrt-dbus >/dev/null 2>&1 || :
 %config(noreplace) %{_sysconfdir}/profile.d/abrt-console-notification.sh
 
 %changelog
+* Thu Dec 10 2026 Michal Srb <michal@redhat.com> 2.17.10-1
+- Fix RPM macro injection in python3_event.conf (CVE-2026-118620)
+- Reject non-root requests with mismatched PID in abrt-server
+  (CVE-2026-110330)
+- Block count forgery and mid-pipeline directory access (CVE-2026-110331)
+- Validate COREDUMP_FILENAME path in abrt-dump-journal-core
+  (CVE-2026-118621)
+- Disable GDB auto-load in crash analysis (CVE-2026-118622)
+- Fix TOCTOU in COREDUMP_FILENAME validation (CVE-2026-118621)
+- Fix use-after-free in dd_delete() error paths
+- Update translations
+
 * Mon Aug 03 2026 Michal Srb <michal@redhat.com> 2.17.9-1
 - Fix journal entry spoofing in journal dump services (rhbz#2484614)
 - Fix symlink following in event handler scripts (CVE-2026-54230)

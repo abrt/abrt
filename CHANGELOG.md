@@ -6,6 +6,20 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 ## [Unreleased]
 
+## [2.17.10]
+
+### Security
+- Fix RPM macro injection in python3_event.conf (CVE-2026-118620, ZDI-CAN-31734)
+- Reject non-root requests with mismatched PID in abrt-server (CVE-2026-110330)
+- Block count forgery and mid-pipeline directory access (CVE-2026-110331)
+- Validate COREDUMP_FILENAME path in abrt-dump-journal-core (CVE-2026-118621, ZDI-CAN-34447)
+- Disable GDB auto-load in crash analysis (CVE-2026-118622, ZDI-CAN-34303)
+- Fix TOCTOU race in abrt-dump-journal-core COREDUMP_FILENAME validation (CVE-2026-118621)
+- Fix use-after-free in dd_delete() error paths
+
+### Changed
+- Update translations
+
 ## [2.17.9]
 +### Fixed
 +- Fix journal entry spoofing in journal dump services by filtering on trusted fields (rhbz#2484614)
@@ -385,7 +399,8 @@ data to `abrt list --fmt` and `abrt info --fmt`.
 - Fix several file descriptor leaks in abrtd.
 
 
-[Unreleased]: https://github.com/abrt/abrt/compare/2.17.9...HEAD
+[Unreleased]: https://github.com/abrt/abrt/compare/2.17.10...HEAD
+[2.17.10]: https://github.com/abrt/abrt/compare/2.17.9...2.17.10
 [2.17.9]: https://github.com/abrt/abrt/compare/2.17.8...2.17.9
 [2.17.8]: https://github.com/abrt/abrt/compare/2.17.7...2.17.8
 [2.17.7]: https://github.com/abrt/abrt/compare/2.17.6...2.17.7
