@@ -274,7 +274,11 @@ save_systemd_coredump_in_dump_directory(struct dump_dir *dd, struct crash_info *
          * directory readable by the crash UID via the Problems2 D-Bus API,
          * disclosing e.g. /etc/shadow or SSH host keys.  Resolve symlinks
          * and ".." components via realpath() and restrict to the directory
-         * systemd-coredump actually writes to. (ZDI-CAN-34447) */
+         * systemd-coredump actually writes to.  The resolved path must be
+         * used for all subsequent operations (extension lookup and copy) —
+         * re-opening the original coredump_path would let an attacker swap
+         * a symlink between the check and the copy (TOCTOU).
+         * (ZDI-CAN-34447) */
         char *resolved = realpath(coredump_path, NULL);
         if (resolved == NULL
             || strncmp(resolved, SYSTEMD_COREDUMP_DIR, strlen(SYSTEMD_COREDUMP_DIR)) != 0)
@@ -284,18 +288,19 @@ save_systemd_coredump_in_dump_directory(struct dump_dir *dd, struct crash_info *
             free(resolved);
             return -1;
         }
-        free(resolved);
 
         const char *dd_coredump_filename = FILENAME_COREDUMP;
         g_autofree char *filename_with_extension = NULL;
 
-        const char *file_extension = strrchr(coredump_path, '.');
+        const char *file_extension = strrchr(resolved, '.');
 
-        if (file_extension && file_extension != coredump_path) {
+        if (file_extension && file_extension != resolved) {
             filename_with_extension = g_strconcat(FILENAME_COREDUMP, file_extension, NULL);
             dd_coredump_filename = filename_with_extension;
         }
-        if (dd_copy_file(dd, dd_coredump_filename, coredump_path))
+        int copy_ret = dd_copy_file(dd, dd_coredump_filename, resolved);
+        free(resolved);
+        if (copy_ret)
             return -1;
     }
     else
